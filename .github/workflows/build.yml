@@ -1,0 +1,60 @@
+name: Build Rio OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+
+      - name: Build ISO in Debian trixie container
+        run: |
+          chmod +x scripts/*.sh
+          docker run --rm --privileged \
+            -v "$PWD":/work -w /work \
+            debian:trixie \
+            bash ./scripts/build.sh
+
+      - name: Split ISO if over the 2 GiB release asset limit
+        run: |
+          SIZE=$(stat -c %s Rio-OS.iso)
+          echo "ISO size: $SIZE bytes"
+          if [ "$SIZE" -gt 2040109465 ]; then
+            split -b 1900M Rio-OS.iso Rio-OS.iso.part
+            rm Rio-OS.iso
+          fi
+          ls -lh
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rio-os
+          path: |
+            Rio-OS.iso*
+            build.log
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Rio-OS.iso*
+          generate_release_notes: true
+          prerelease: true
