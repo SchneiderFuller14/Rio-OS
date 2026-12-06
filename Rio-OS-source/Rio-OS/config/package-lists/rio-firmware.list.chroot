@@ -1,0 +1,10 @@
+firmware-amd-graphics
+firmware-linux
+firmware-linux-nonfree
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-mediatek
+mesa-vulkan-drivers
+mesa-va-drivers
+amd64-microcode

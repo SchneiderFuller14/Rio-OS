@@ -1,0 +1,7 @@
+live-boot
+live-config
+live-config-systemd
+linux-image-amd64
+calamares
+calamares-settings-debian
+grub-efi-amd64

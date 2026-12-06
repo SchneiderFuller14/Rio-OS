@@ -1,0 +1,16 @@
+#!/bin/sh
+# Applies the Windows 10-inspired look once per user. Safe to re-run.
+MARK="$HOME/.config/rio-look-applied"
+[ -f "$MARK" ] && exit 0
+plasma-apply-colorscheme ArcDark 2>/dev/null || plasma-apply-colorscheme BreezeDark
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.5
+plasma-apply-wallpaperimage /usr/share/wallpapers/RioOS/rio.svg 2>/dev/null || true
+# Bottom, full-width, icons-only task manager + classic launcher (Plasma default panel is close)
+qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var p = panels()[0]; if (p) { p.location="bottom"; p.height=44; p.hiding="none";
+ p.widgets().forEach(function(w){ if (w.type=="org.kde.plasma.kickoff") w.remove(); });
+ p.addWidget("org.kde.plasma.kickerdash"); }' 2>/dev/null || true
+touch "$MARK"

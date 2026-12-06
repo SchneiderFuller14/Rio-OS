@@ -1,0 +1,47 @@
+# --- Desktop (lean KDE Plasma, not the full kde-plasma-desktop metapackage) ---
+plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+plasma-systemmonitor
+powerdevil
+bluedevil
+kscreen
+kde-config-sddm
+sddm
+breeze
+breeze-gtk-theme
+xdg-desktop-portal-kde
+kwin-wayland
+kwin-x11
+# --- Windows 10-style look ---
+arc-kde
+papirus-icon-theme
+kvantum
+fonts-noto
+fonts-noto-color-emoji
+# --- Essential applications ---
+dolphin
+konsole
+kate
+ark
+okular
+gwenview
+spectacle
+kcalc
+firefox-esr
+vlc
+libreoffice-writer
+libreoffice-calc
+libreoffice-kf6
+# --- Hardware / power / system ---
+network-manager
+bluez
+pipewire
+pipewire-pulse
+wireplumber
+tlp
+systemd-zram-generator
+sudo
+ntfs-3g
+exfatprogs

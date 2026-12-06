@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+# Rio OS identity (keeps ID_LIKE=debian so tooling keeps working)
+cat > /usr/lib/os-release <<OS
+PRETTY_NAME="Rio OS 0.1.0"
+NAME="Rio OS"
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (Debian 13 base)"
+ID=rio
+ID_LIKE=debian
+HOME_URL="https://github.com/REPLACE_WITH_YOUR_GITHUB_USER/Rio-OS"
+OS
+echo "Rio OS" > /etc/issue.net
+echo "Rio OS \n \l" > /etc/issue
+echo "rio" > /etc/hostname
+# Live user defaults: autologin into Plasma for the live session
+systemctl enable sddm NetworkManager tlp 2>/dev/null || true
