@@ -17,9 +17,13 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
           df -h /
+      - name: Make scripts executable
+        run: |
+          chmod +x $SRC/scripts/*.sh $SRC/auto/*
+          chmod +x $SRC/config/hooks/normal/*.chroot
+          chmod +x $SRC/config/includes.chroot/usr/local/bin/*
       - name: Build ISO in Debian trixie container
         run: |
-          chmod +x $SRC/scripts/*.sh
           docker run --rm --privileged -v "$PWD/$SRC":/work -w /work debian:trixie \
             bash -c "apt-get update && apt-get install -y ca-certificates && ./scripts/build.sh"
           sudo chown -R "$USER":"$USER" "$SRC"
