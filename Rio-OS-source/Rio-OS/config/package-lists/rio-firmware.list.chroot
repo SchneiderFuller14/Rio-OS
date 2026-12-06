@@ -1,6 +1,6 @@
 firmware-amd-graphics
 firmware-linux
-firmware-linux-nonfree
+firmware-misc-nonfree
 firmware-realtek
 firmware-atheros
 firmware-iwlwifi
